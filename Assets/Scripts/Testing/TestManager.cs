@@ -36,12 +36,14 @@ public class TestManager : MonoBehaviour
         vesselTest = GetComponent<VesselTest>();
         buoyancyTest = GetComponent<BuoyancyTest>();
 
-        // Initialise test parameters
-        InitialiseTest();
-
-        // Run tests on play
         if (runOnAwake)
+        {
+            // Initialise test parameters
+            InitialiseTest();
+
+            // Run tests on play
             RunActiveTest();
+        }
     }
 
     void InitialiseTest()

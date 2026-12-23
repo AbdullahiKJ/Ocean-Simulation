@@ -3,9 +3,9 @@ Shader "Custom/Ocean"
     Properties
     {
         [MainColor] _BaseOceanColor("Base Ocean Color", Color) = (0.0, 0.5, 1.0, 1.0)
-            [SecondaryColor] _BaseSkyColor("Base Sky Color", Color) = (0.5, 0.7, 1.0, 1.0)
-                [Vector] _LightDirection("Light Direction", Vector) = (0.0, 1.0, 0.0, 0.0)
-                    [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
+        [SecondaryColor] _BaseSkyColor("Base Sky Color", Color) = (0.5, 0.7, 1.0, 1.0)
+        [Vector] _LightDirection("Light Direction", Vector) = (0.0, 1.0, 0.0, 0.0)
+        [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
     }
 
     SubShader
@@ -15,8 +15,11 @@ Shader "Custom/Ocean"
 
         Pass
         {
+            Name "OceanForward"
+            Tags { "LightMode" = "SRPDefaultUnlit" }
             HLSLPROGRAM
 
+#pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
 
@@ -69,7 +72,7 @@ Shader "Custom/Ocean"
                 if (_ActiveWaveGenerator == 0 || _ActiveWaveGenerator == 3)
                 {
                     positionOS = _DisplacedVertices[IN.vertexID];
-                    normalOS = TransformObjectToWorldNormal(_Normals[IN.vertexID]);
+                    normalOS = _Normals[IN.vertexID];
                 }
                 // FFT
                 else if (_ActiveWaveGenerator == 1)
@@ -90,7 +93,7 @@ Shader "Custom/Ocean"
                     // Get Gerstner displacement and normal
                     float3 gerstnerPosition = _DisplacedVertices[IN.vertexID];
                     float3 gerstnerDisplacement = gerstnerPosition - IN.positionOS.xyz;
-                    normalOS = TransformObjectToWorldNormal(_Normals[IN.vertexID]);
+                    normalOS = _Normals[IN.vertexID];
 
                     // Get FFT displacement
                     float2 uv = float2(
